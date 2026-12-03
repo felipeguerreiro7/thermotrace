@@ -13,6 +13,7 @@ O usuário autorizou avançar no desenvolvimento e pediu que as necessidades de 
 
 - Domínio thermotrace.com.br: compra confirmada pelo usuário. Valor e vencimento a registrar a partir da conta do provedor.
 - Render: serviço e banco já contratados/configurados segundo o histórico. Mensalidade efetiva precisa ser conferida no painel/fatura; não deduzir apenas do arquivo de configuração.
+- Render conferido no painel em 03/12/2026: serviço web `thermotrace-api` no plano **Starter** e banco `thermotrace-homologacao-db` no plano **`0.5c-1g`, US$ 19/mês**, 5 GB. Estimativa ~US$ 26/mês somando o Starter (~US$ 7); o valor fechado continua a conferir em Billing. Workspace Pro (PITR de 7 dias) não contratado.
 - Portal 0.1 usa o serviço da API existente. A revisão Android 0.8.5 e os ensaios locais não exigem contratação adicional.
 - Nenhuma compra, aumento de plano ou novo recurso pago foi feito nesta rodada.
 
