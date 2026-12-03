@@ -2,7 +2,7 @@
 tipo: procedimento
 projeto: ThermoTrace
 contexto: pessoal-independente
-atualizado: 2026-11-04
+atualizado: 2026-12-03
 ---
 
 # Backup e restauração (WEB-05 / TT-061)
@@ -25,6 +25,22 @@ As URLs com senha ficam em variáveis de ambiente (`DATABASE_URL` para a origem,
 - **Restauração:** em banco novo, sem erros.
 - **Conferência:** todas as tabelas idênticas, 28 políticas RLS, 14 tabelas com RLS forçado e 17 gatilhos iguais, e a viagem recalculada com o mesmo hash.
 - **Recusas:** um arquivo com um único bit alterado foi recusado pelo SHA-256, e a restauração sobre banco não vazio também foi recusada.
+
+## Render conferido no painel, 03/12/2026
+
+Visto pelo usuário no painel, com a tela compartilhada (sem clique de desenvolvimento):
+
+- **Banco `thermotrace-homologacao-db`:** PostgreSQL 17, Oregon, status Available, criado há 3 meses.
+- **Plano do banco: `0.5c-1g`, US$ 19/mês** (0,5 CPU, 1 GB RAM), disco de 5 GB, autoscaling de disco e alta disponibilidade desligados. Não é o gratuito: o banco não expira.
+- **Point-in-Time Recovery ativo, janela de 3 dias** (7 dias só com workspace Pro, não contratado). "Restore database" cria um banco **novo**, cobrado à parte enquanto existir.
+- **Export** disponível no painel: backup lógico completo para baixar, guardado pelo Render por pelo menos 7 dias.
+- **Manutenção programada pelo Render:** 08/12/2026 às 02:10 (BRT), até 5 min fora do ar; pode ser remarcada até 14/12. Nada a fazer.
+- Painel oferece PostgreSQL 18. **Não atualizar por ora:** a suíte roda em PostgreSQL 17 e a atualização não tem volta.
+
+Com isso, o "backup no Render depende de plano" deixa de ser pendência: o backup automático existe. Falta:
+
+- [ ] **Restauração comprovada no Render:** um "Restore database" para um momento recente, rodar `conferir` contra o banco restaurado e apagar o banco restaurado em seguida (custo só pelas horas em que existir).
+- [ ] **Cópia fora do Render:** export periódico (painel ou passo 3 abaixo) guardado em pasta privada do OneDrive, para o caso de perder a conta ou o provedor. Definir frequência junto com o RPO.
 
 ## Roteiro para o Render (usuário + desenvolvimento)
 
